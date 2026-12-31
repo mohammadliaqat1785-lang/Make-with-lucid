@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23c8a96e'/%3E%3C/svg%3E">
+<title>MAKE WITH LUCID — AI Agent Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0b;--card:#141414;--line:rgba(255,255,255,.2);--txt:#fff;--mute:#9a9a9a;--gold:#c8a96e;--serif:'Playfair Display',Georgia,serif;--cin:'Cinzel',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--txt);font-family:var(--sans);font-weight:300;line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.lbl{font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.gold{color:var(--gold)}
+header{position:sticky;top:0;z-index:20;background:rgba(11,11,11,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-family:var(--cin);font-size:.95rem;letter-spacing:.16em;line-height:1.15}.logo b{font-weight:400;color:var(--gold)}
+nav ul{display:flex;gap:34px;list-style:none}
+nav a{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);padding:6px 0;border-bottom:1px solid transparent;transition:.25s}
+nav a:hover,nav a.on{color:#fff;border-color:var(--gold)}
+.burger{display:none;background:none;border:0;width:34px;height:24px;position:relative}
+.burger i{position:absolute;left:4px;right:4px;height:1px;background:#fff;transition:.3s}
+.burger i:nth-child(1){top:5px}.burger i:nth-child(2){top:11px}.burger i:nth-child(3){top:17px}
+.burger.open i:nth-child(1){top:11px;transform:rotate(45deg)}.burger.open i:nth-child(2){opacity:0}.burger.open i:nth-child(3){top:11px;transform:rotate(-45deg)}
+.status{text-align:center;padding:34px 0 26px}
+.status h1{font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,4vw,2.4rem);letter-spacing:.08em;margin:8px 0 6px}
+.status p{color:var(--mute);font-size:.86rem;max-width:520px;margin:0 auto}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:10px;animation:pulse 2.4s infinite}
+@keyframes pulse{50%{opacity:.25}}@keyframes fade{from{opacity:0}to{opacity:1}}
+.hero{border:1px solid var(--line);border-radius:30px;background:var(--card);display:grid;grid-template-columns:1.05fr 1fr;overflow:hidden}
+.hero-l{padding:38px 40px;display:flex;flex-direction:column;justify-content:center;gap:13px}
+.hero h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.05}
+.hero h2 em{font-style:normal;color:var(--gold)}
+.quote{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:#e8e8e8}.quote span{color:var(--gold)}
+.hero p.d{color:var(--mute);font-size:.88rem;max-width:500px}
+.btn{align-self:flex-start;background:transparent;color:#fff;border:1px solid var(--gold);padding:12px 24px;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;border-radius:40px;transition:.25s;display:inline-block}
+.btn:hover{background:var(--gold);color:#0b0b0b}
+.btn.sm{padding:7px 14px;font-size:.6rem;border-color:var(--line)}.btn.sm:hover{border-color:var(--gold)}
+.btn.off{opacity:.55;border-style:dashed}
+.swap{animation:fade .5s}
+.hero-r{border-left:1px solid var(--line);background:#0f0f0f;padding:18px;display:flex;flex-direction:column;gap:12px}
+.frame{position:relative;flex:1;min-height:300px;border:1px solid var(--line);border-radius:14px;background:radial-gradient(circle at 50% 35%,#1d1d1d,#0b0b0b 70%);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.frame i{position:absolute;width:16px;height:16px;border:1px solid var(--gold)}
+.frame i:nth-of-type(1){top:8px;left:8px;border-right:0;border-bottom:0}.frame i:nth-of-type(2){top:8px;right:8px;border-left:0;border-bottom:0}
+.frame i:nth-of-type(3){bottom:8px;left:8px;border-right:0;border-top:0}.frame i:nth-of-type(4){bottom:8px;right:8px;border-left:0;border-top:0}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none}
+.frame.has img{display:block}.frame.has .ph{display:none}
+.ph{width:46%;max-height:80%;opacity:.8}
+.slot-tag{position:absolute;top:12px;left:30px;font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--mute);z-index:2}
+.fbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{background:none;border:1px solid var(--line);color:var(--mute);border-radius:30px;padding:6px 14px;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;transition:.2s}
+.pill:hover{color:#fff}.pill.on{border-color:var(--gold);color:var(--gold)}
+.fstat{font-size:.74rem;color:var(--mute);flex:1;min-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fstat b{color:var(--gold);font-weight:400}
+.next{display:flex;justify-content:flex-end;margin-top:10px}
+.next button{background:none;border:0;color:var(--mute);font-size:.68rem;letter-spacing:.24em;text-transform:uppercase}.next b{color:#fff;font-weight:600}.next button:hover{color:var(--gold)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:34px 0}
+.fc{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 22px;min-height:150px;text-align:left;color:#fff;transition:.3s}
+.fc:hover{border-color:rgba(255,255,255,.45)}.fc.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.fc svg{position:absolute;right:-8px;bottom:-10px;height:115%;opacity:.13;filter:grayscale(1);transition:.4s;pointer-events:none}
+.fc.on svg,.fc:hover svg{opacity:.24}
+.fc>*:not(svg){position:relative}
+.fc h3{font-family:var(--cin);font-weight:400;font-size:1.05rem;letter-spacing:.1em;margin-bottom:8px}.fc.on h3{color:var(--gold)}
+.fc p{color:#a8a8a8;font-size:.82rem;max-width:80%}
+.arch{padding-bottom:36px}
+.tabs{display:flex;gap:26px;border-bottom:1px solid var(--line);margin:12px 0 22px;overflow-x:auto}
+.tab{background:none;border:0;color:var(--mute);font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;padding:9px 0;border-bottom:1px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:.25s}
+.tab:hover{color:#fff}.tab.on{color:#fff;border-color:var(--gold)}
+.arch h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,3.5vw,2.3rem);margin-bottom:4px}
+.pane{display:none}.pane.on{display:block;animation:fade .4s}
+.sub{color:var(--mute);font-size:.87rem;margin-bottom:16px;max-width:680px}
+textarea,input[type=text],input:not([type]),select{width:100%;background:var(--card);color:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:.88rem}
+textarea{min-height:150px;resize:vertical}
+textarea:focus,input:focus,select:focus{outline:none;border-color:var(--gold)}
+select option{background:#141414}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.row select{width:auto;min-width:200px}.meta{color:var(--mute);font-size:.76rem;margin-left:auto}
+.warn{border:1px solid rgba(200,169,110,.45);border-radius:12px;padding:12px 16px;font-size:.8rem;color:#cfc3a8;margin:14px 0;background:rgba(200,169,110,.05)}
+.chain{display:none;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px 18px;margin-top:18px}
+.chain.on{display:block}
+.chain-h{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.chain-h div strong{display:block;font-family:var(--serif);font-weight:400;font-size:1.3rem;color:var(--gold)}
+.seg{display:flex;gap:2px;height:6px}.seg i{flex:1;background:rgba(255,255,255,.18);border-radius:2px}.seg i.f{background:var(--gold)}
+.out{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:12px;margin-top:16px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:9px;animation:fade .5s both}
+.sc-h{display:flex;justify-content:space-between;align-items:baseline}
+.sc-h strong{font-family:var(--serif);font-weight:400;font-size:1.1rem;color:var(--gold)}
+.tc{font-family:ui-monospace,Menlo,monospace;font-size:.72rem;color:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.kv{font-size:.8rem;color:#d0d0d0;display:grid;grid-template-columns:62px 1fr;gap:3px 10px}
+.kv span:nth-child(odd){color:var(--mute);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;padding-top:2px}
+.slot{border:1px dashed var(--line);border-radius:8px;padding:6px 10px;font-size:.7rem;color:var(--mute);display:flex;justify-content:space-between;align-items:center}
+.sc-b{display:flex;gap:8px;flex-wrap:wrap}
+.pre{white-space:pre-wrap;word-break:break-word;font-size:.82rem;color:#d6d6d6}
+.note{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px 20px;margin-bottom:14px}
+.note h4{font-family:var(--serif);font-weight:400;font-size:1.05rem;margin-bottom:6px}.note ol{margin:8px 0 0 18px;color:var(--mute);font-size:.84rem}
+code,.code{font-family:ui-monospace,Menlo,monospace;font-size:.76rem;color:var(--gold)}
+.code{display:block;background:#0b0b0b;border:1px solid var(--line);border-radius:10px;padding:12px;white-space:pre-wrap;color:#cfcfcf;margin-top:8px}
+.field{margin-bottom:12px}.field label{display:block;margin-bottom:6px}
+.saved{display:grid;gap:10px;margin-top:16px}.saved .sc{animation:none}
+.ed{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.stage{position:relative;aspect-ratio:16/9;background:#0b0b0b;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none}
+.stage.has video{display:block}.stage.has .ph2{display:none}
+.ph2{color:var(--mute);font-size:.78rem;text-align:center;padding:20px}
+.ov{position:absolute;left:0;right:0;bottom:12%;text-align:center;font-family:var(--serif);font-size:clamp(.9rem,2.4vw,1.5rem);text-shadow:0 2px 8px #000;pointer-events:none;padding:0 14px}
+.g-mono{filter:grayscale(1) contrast(1.15)}.g-gold{filter:sepia(.55) saturate(1.2) contrast(1.05)}.g-noir{filter:grayscale(1) contrast(1.5) brightness(.85)}.g-cool{filter:saturate(.8) hue-rotate(185deg) brightness(.95)}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ctl .full{grid-column:1/-1}
+input[type=range]{accent-color:var(--gold);padding:0;border:0;background:none}
+.q{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.78rem;margin-top:8px;background:var(--card)}
+.feat{padding:8px 0 40px}
+.feat-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}
+.feat-h h3{font-family:var(--serif);font-weight:400;font-size:1.5rem}
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fi{display:block;cursor:pointer}
+.fi .im{position:relative;aspect-ratio:4/5;border:1px solid var(--line);border-radius:12px;background:radial-gradient(circle at 50% 30%,#1c1c1c,#0f0f0f 75%);overflow:hidden;display:flex;align-items:center;justify-content:center;transition:.3s}
+.fi:hover .im{border-color:var(--gold)}
+.fi .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.fi .im span{font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
+.fi b{display:block;font-family:var(--serif);font-weight:400;font-size:1rem;margin-top:8px}
+.fi small{color:var(--mute);font-size:.72rem}
+footer{border-top:1px solid var(--line);margin-top:10px;padding:44px 0 22px}
+.fgr{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:30px}
+.fword{font-family:var(--cin);font-size:clamp(1.6rem,3.4vw,2.4rem);letter-spacing:.12em;line-height:1.1}.fword span{color:var(--gold)}
+footer p{color:var(--mute);font-size:.8rem;margin-top:10px;max-width:340px}
+footer ul{list-style:none;margin-top:12px;display:grid;gap:7px}
+footer ul a{font-size:.8rem;color:#c9c9c9}footer ul a:hover{color:var(--gold)}
+.fine{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);margin-top:30px;padding-top:16px;color:var(--mute);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--card);border:1px solid var(--gold);color:#fff;padding:11px 22px;border-radius:40px;font-size:.74rem;letter-spacing:.12em;opacity:0;pointer-events:none;transition:.35s;z-index:50;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.fgrid{grid-template-columns:repeat(2,1fr)}.fgr{grid-template-columns:1fr 1fr}.ed{grid-template-columns:1fr}}
+@media(max-width:820px){
+ nav{position:absolute;top:62px;left:0;right:0;background:#0b0b0b;border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .4s}
+ nav.open{max-height:320px}nav ul{flex-direction:column;gap:0;padding:4px 24px 14px}nav a{display:block;padding:12px 0}
+ .burger{display:block}.wrap{padding:0 16px}
+ .hero{grid-template-columns:1fr;border-radius:24px}.hero-l{padding:24px 20px}.hero-r{border-left:0;border-top:1px solid var(--line);padding:14px}.frame{min-height:250px}
+ .strip{grid-template-columns:1fr;margin:22px 0;gap:10px}.fc{min-height:0}.meta{margin-left:0;width:100%}.status{padding:22px 0 18px}
+ .fgr{grid-template-columns:1fr}.out{grid-template-columns:1fr}
+}
+.hero,.hero>*,.ed>*,.strip>*,.fgrid>*,.fgr>*{min-width:0}
+.kv{grid-template-columns:62px minmax(0,1fr)}.q span,.fi b,footer p{min-width:0;overflow-wrap:anywhere}
+header{padding-top:env(safe-area-inset-top)}
+.wrap{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
+@media(min-width:1600px){.wrap{max-width:1360px}html{font-size:17px}}
+@media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr)}.hero-r{border-left:0;border-top:1px solid var(--line)}.frame{flex:none;height:clamp(320px,70vw,600px)}}
+@media(max-width:820px){.wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+ nav{top:100%}nav.open{max-height:70vh;overflow-y:auto}input:not([type=range]),textarea,select{font-size:16px!important}
+ .strip{grid-template-columns:repeat(3,minmax(0,1fr))}.fc{padding:18px 14px}.fc p{max-width:100%}.fgr{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.strip{grid-template-columns:1fr}.row select,#gl,#split{width:100%;min-width:0!important}.feat-h{flex-wrap:wrap;gap:6px}}
+@media(max-width:480px){.fgr,.ctl{grid-template-columns:1fr}.fgrid{gap:10px}}
+@media(pointer:coarse){.btn.sm,.pill,.tab,.next button{min-height:44px}.btn.sm{display:inline-flex;align-items:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <a href="#home" class="logo">MAKE WITH<br><b>LUCID</b></a>
+ <nav id="nav"><ul>
+  <li><a href="#home" class="on">Home</a></li><li><a href="#agent">AI Agent</a></li><li><a href="#archive" data-tab="scenes">Scenes</a></li><li><a href="#featured">Archive</a></li><li><a href="#archive" data-tab="api">Settings</a></li>
+ </ul></nav>
+ <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+</div></header>
+
+<main class="wrap">
+ <section class="status" id="home">
+  <div class="lbl"><span class="dot"></span>System status</div>
+  <h1>LUCID AI AGENT <span class="gold">READY</span></h1>
+  <p>10-second scene breakdown, prompt engineering, and video generation workspace.</p>
+ </section>
+
+ <section id="agent">
+  <div class="hero">
+   <div class="hero-l" id="heroL">
+    <div class="lbl">Active module:</div>
+    <h2 id="hTitle"></h2><p class="quote" id="hQuote"></p><p class="d" id="hDesc"></p>
+    <button class="btn" id="launch">Launch workspace</button>
+   </div>
+   <div class="hero-r">
+    <div class="frame" id="frame"><i></i><i></i><i></i><i></i>
+     <span class="slot-tag" id="slotTag">Slot · Mask</span>
+     <img id="fImg" alt="Brand visual">
+     <svg class="ph" id="ph" viewBox="0 0 200 260" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1" aria-hidden="true"></svg>
+    </div>
+    <div class="fbar">
+     <div class="pills" id="pills"><button class="pill on" data-k="mask">Mask</button><button class="pill" data-k="figure">Action Figure</button><button class="pill" data-k="model">3D Model</button></div>
+    </div>
+    <div class="fbar"><span class="fstat" id="fStat"></span>
+     <label class="btn sm" for="file" tabindex="0" id="upLbl">Upload image</label><input type="file" id="file" accept="image/*" hidden>
+    </div>
+   </div>
+  </div>
+  <div class="next"><button id="nextMod"><b>NEXT</b> MODULE -&gt;</button></div>
+ </section>
+
+ <section class="strip" id="strip"></section>
+
+ <section class="arch" id="archive">
+  <div class="lbl">Archive: <span class="gold" style="letter-spacing:.2em">Workspace</span></div>
+  <div class="tabs" role="tablist" id="tabs">
+   <button class="tab on" data-tab="scenes">Scenes</button><button class="tab" data-tab="editor">Editor</button><button class="tab" data-tab="prompts">Prompts</button><button class="tab" data-tab="notes">Notes</button><button class="tab" data-tab="api">Video API</button>
+  </div>
+
+  <div class="pane on" id="p-scenes">
+   <h2>Script to 10-second scenes</h2>
+   <p class="sub">Paste a story or script, pick a length, and get numbered shot cards with timecode, camera, lighting and action.</p>
+   <textarea id="script" placeholder="Paste your story or script here…"></textarea>
+   <div class="row">
+    <input id="gl" style="flex:1;min-width:220px" placeholder="Global look for every shot (character, outfit, palette) — optional">
+   </div>
+   <div class="row">
+    <select id="len" aria-label="Target length"><option value="18" selected>3 min demo · 18 × 10s clips</option><option value="60">10 min · 60 × 10s clips</option><option value="72">12 min · 72 × 10s clips</option></select>
+    <button class="btn" id="split">Split into scenes</button>
+    <button class="btn sm" id="toEd" hidden>Send to editor</button>
+   </div>
+   <div class="warn">A browser page cannot render a real 3-minute AI video by itself. Each 10-second clip must be generated by a video model through a backend proxy or API, then stitched in an editor. This tool prepares the shots and the chain; it does not fake any video.</div>
+   <div class="chain" id="chain">
+    <div class="chain-h">
+     <div><span class="lbl">Master chain</span><strong id="cN">0 clips</strong></div>
+     <div><span class="lbl">Runtime</span><strong id="cT">00:00</strong></div>
+     <div><span class="lbl">API status</span><strong id="cA" style="font-size:1rem;padding-top:5px">Not connected</strong></div>
+     <button class="btn sm" id="copyAll" style="margin-left:auto">Copy master chain</button>
+    </div>
+    <div class="seg" id="seg"></div>
+   </div>
+   <div class="out" id="out"></div>
+  </div>
+
+  <div class="pane" id="p-editor">
+   <h2>Editor</h2>
+   <p class="sub">Preview trim, speed, grade and text on a clip file from your computer. Nothing is uploaded. The queue exports as an edit list for a real editor or ffmpeg.</p>
+   <div class="ed">
+    <div>
+     <div class="stage" id="stage"><div class="ph2">Load a video file to preview edits.</div><video id="vid" muted playsinline controls></video><div class="ov" id="ov"></div></div>
+     <div class="row"><label class="btn sm" for="vf" tabindex="0">Load clip file</label><input type="file" id="vf" accept="video/*" hidden><span class="fstat" id="vName">No file loaded</span></div>
+    </div>
+    <div>
+     <div class="ctl">
+      <div class="full"><label class="lbl">Clip</label><select id="eClip"><option value="0">Manual clip</option></select></div>
+      <div><label class="lbl">Trim start <span id="tsV">0.0</span>s</label><input type="range" id="ts" min="0" max="9.5" step=".1" value="0"></div>
+      <div><label class="lbl">Trim end <span id="teV">10.0</span>s</label><input type="range" id="te" min=".5" max="10" step=".1" value="10"></div>
+      <div><label class="lbl">Speed</label><select id="sp"><option>0.5</option><option selected>1</option><option>1.5</option><option>2</option></select></div>
+      <div><label class="lbl">Color grade</label><select id="gr"><option value="">None</option><option value="g-mono">Mono</option><option value="g-gold">Warm gold</option><option value="g-noir">Noir</option><option value="g-cool">Cool</option></select></div>
+      <div class="full"><label class="lbl">Text overlay</label><input id="tx" placeholder="Caption or title"></div>
+     </div>
+     <div class="row"><button class="btn" id="addQ">Add to queue</button><button class="btn sm" id="copyQ">Copy edit list</button></div>
+     <div id="queue"></div><div class="meta" id="qT" style="margin:8px 0 0"></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="pane" id="p-prompts">
+   <h2>Prompt studio</h2>
+   <p class="sub">Turn a rough idea into a detailed image-to-video prompt that keeps the subject consistent across shots.</p>
+   <div class="field"><label class="lbl">Rough idea</label><textarea id="idea" style="min-height:90px" placeholder="e.g. a masked stranger walking along a cliff at dawn"></textarea></div>
+   <div class="field"><label class="lbl">Fixed look</label><input id="look" placeholder="e.g. pale porcelain mask, black coat, muted gold accents"></div>
+   <button class="btn" id="build">Build prompt</button><div class="out" id="pOut"></div>
+  </div>
+
+  <div class="pane" id="p-notes">
+   <h2>Notes</h2><p class="sub">Saved in this browser only. Clearing site data removes them.</p>
+   <div class="field"><textarea id="noteIn" style="min-height:90px" placeholder="Research, prompt cards, study notes…"></textarea></div>
+   <button class="btn" id="saveNote">Save note</button><div class="saved" id="notes"></div>
+  </div>
+
+  <div class="pane" id="p-api">
+   <h2>Video API</h2>
+   <p class="sub">Clip generation is not active. Connect a backend proxy you control and the API-ready slots can send it each scene.</p>
+   <div class="note"><h4>Why a proxy?</h4><p class="sub" style="margin:0">Keys placed in a static page are public. Keep your Kling, Runway, or Luma key on a server (Cloudflare Worker, Vercel function, or your own API) and let this page call only that endpoint.</p>
+    <ol><li>Deploy a proxy that accepts <code>POST</code> with a scene prompt.</li><li>Store the provider key as a server-side secret.</li><li>Paste the proxy URL below and save.</li><li>Stitch the returned clips in an editor.</li></ol></div>
+   <div class="field"><label class="lbl">Proxy endpoint URL</label><input id="endpoint" placeholder="https://your-proxy.example.com/generate"></div>
+   <div class="field"><label class="lbl">Provider (reference only)</label><select id="prov"><option>Kling</option><option>Runway</option><option>Luma</option><option>Other</option></select></div>
+   <button class="btn" id="saveApi">Save settings</button>
+   <div class="note" style="margin-top:16px"><h4>Expected request</h4><span class="code">POST {endpoint}
+{ "scene": 1, "duration": 10, "prompt": "…", "provider": "Kling" }
+
+Response: { "jobId": "…", "status": "queued" }</span></div>
+  </div>
+ </section>
+
+ <section class="feat" id="featured">
+  <div class="feat-h"><h3>Featured creations / models</h3><span class="lbl">Click a slot to add an image</span></div>
+  <div class="fgrid" id="fgrid"></div>
+ </section>
+</main>
+
+<footer><div class="wrap">
+ <div class="fgr">
+  <div><div class="fword">MAKE WITH<br><span>LUCID</span></div><p>A content studio and AI agent workspace for turning scripts into shot-by-shot video plans.</p></div>
+  <div><span class="lbl">Workspace</span><ul><li><a href="#archive" data-tab="scenes">Scenes</a></li><li><a href="#archive" data-tab="editor">Editor</a></li><li><a href="#archive" data-tab="prompts">Prompts</a></li></ul></div>
+  <div><span class="lbl">Library</span><ul><li><a href="#archive" data-tab="notes">Notes</a></li><li><a href="#featured">Featured</a></li><li><a href="#archive" data-tab="api">Video API</a></li></ul></div>
+  <div><span class="lbl">Hosting</span><ul><li><a href="#home">Back to top</a></li><li style="color:var(--mute);font-size:.78rem">Static page · GitHub Pages ready</li></ul></div>
+ </div>
+ <div class="fine"><span>© <span id="yr"></span> Make with Lucid</span><span>Matte black · Champagne gold</span></div>
+</div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* Images are found automatically. See README.md. */
+const FEATURED=[{c:'Porcelain mask',s:'Brand hero piece'},{c:'Action figure, Series 01',s:'Character study'},{c:'3D model turntable',s:'Render preview'},{c:'Scene still',s:'From the 3-minute demo'}];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2000)}
+function copy(txt){const ok=()=>toast('Copied to clipboard');
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,fb);else fb();
+ function fb(){const a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('Copy failed — select the text manually')}a.remove()}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('#yr').textContent=new Date().getFullYear();
+
+/* tabs + nav */
+const TABCARD={scenes:0,editor:0,prompts:1,notes:2,api:-1};
+function showTab(n){$$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.tab===n));$$('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+n));
+ $$('.fc').forEach((c,j)=>c.classList.toggle('on',j===TABCARD[n]));if(TABCARD[n]>=0&&TABCARD[n]!==cur)setMod(TABCARD[n],true)}
+$$('.tab').forEach(t=>t.onclick=()=>showTab(t.dataset.tab));
+$$('[data-tab]:not(.tab)').forEach(a=>a.addEventListener('click',()=>{showTab(a.dataset.tab)}));
+$('#burger').onclick=e=>{const o=$('#nav').classList.toggle('open');e.currentTarget.classList.toggle('open',o);e.currentTarget.setAttribute('aria-expanded',o)};
+$$('nav a').forEach(a=>a.addEventListener('click',()=>{$('#nav').classList.remove('open');$('#burger').classList.remove('open');$$('nav a').forEach(x=>x.classList.toggle('on',x===a))}));
+
+/* modules */
+const FIG='<svg viewBox="0 0 120 200" fill="#fff"><circle cx="60" cy="26" r="16"/><path d="M34 52h52l10 62-16 4-4 70H44l-4-70-16-4z"/></svg>';
+const MASKS='<svg viewBox="0 0 120 200" fill="#fff"><path d="M60 8C30 8 14 34 14 70c0 34 14 66 36 90l10 12 10-12c22-24 36-56 36-90C106 34 90 8 60 8z"/></svg>';
+const CUBE='<svg viewBox="0 0 120 200" fill="none" stroke="#fff" stroke-width="3"><path d="M60 40l46 26v54l-46 26-46-26V66z"/><path d="M14 66l46 26 46-26M60 92v54"/></svg>';
+const MODS=[
+ {t:'VIDEO <em>AGENT</em>',q:'“Every story is a chain of <span>ten-second</span> moments, each one a <span>frame</span> you can direct.”',d:'Paste a script and Make with Lucid splits it into sequential 10-second shots, each with camera, lighting, and action prompts ready to copy into your video tool.',tab:'scenes',h:'Script to 10s scenes',s:'Breaks any story or script into sequential 10-second video shots (18 clips for a 3-minute demo, 60 for 10 minutes) with copyable camera, lighting, and action prompts.',art:FIG},
+ {t:'PROMPT <em>STUDIO</em>',q:'“A rough idea becomes a <span>precise</span> shot when every detail is <span>named</span>.”',d:'Turn loose ideas into detailed image-to-video prompts that hold your subject, outfit, and palette steady from clip to clip.',tab:'prompts',h:'Prompt studio',s:'Turns rough ideas into high-detail image-to-video prompts optimized for visual consistency.',art:MASKS},
+ {t:'AI AGENT <em>HUB</em>',q:'“One quiet place to <span>think</span>, research, and <span>keep</span> what matters.”',d:'A clean problem-solving and study workspace with structured prompt cards and saved notes that stay in your browser.',tab:'notes',h:'AI agent hub',s:'A clean problem-solver and study/research assistant workspace with structured prompt cards and saved notes.',art:CUBE}
+];
+let cur=0;
+$('#strip').innerHTML=MODS.map((m,i)=>`<button class="fc" data-i="${i}">${m.art}<h3>${m.h.toUpperCase()}</h3><p>${m.s}</p></button>`).join('');
+function setMod(i,quiet){cur=i;const m=MODS[i];$('#hTitle').innerHTML=m.t;$('#hQuote').innerHTML=m.q;$('#hDesc').textContent=m.d;
+ const l=$('#heroL');l.classList.remove('swap');void l.offsetWidth;l.classList.add('swap');$$('.fc').forEach((c,j)=>c.classList.toggle('on',j===i))}
+$$('.fc').forEach(c=>c.onclick=()=>{const i=+c.dataset.i;setMod(i);showTab(MODS[i].tab)});
+$('#nextMod').onclick=()=>{const i=(cur+1)%MODS.length;setMod(i);showTab(MODS[i].tab)};
+$('#launch').onclick=()=>{showTab(MODS[cur].tab);$('#archive').scrollIntoView({behavior:'smooth'})};
+
+/* brand slot */
+const KIND={mask:{n:'Mask',svg:'<path d="M100 14c-44 0-72 34-72 84 0 40 14 82 44 120 10 12 20 20 28 28 8-8 18-16 28-28 30-38 44-80 44-120 0-50-28-84-72-84z"/><ellipse cx="72" cy="112" rx="14" ry="8" stroke="#c8a96e"/><ellipse cx="128" cy="112" rx="14" ry="8" stroke="#c8a96e"/><path d="M100 120v46M84 190c10 8 22 8 32 0"/>'},
+ figure:{n:'Action Figure',svg:'<circle cx="100" cy="40" r="22"/><path d="M62 78h76l14 80-22 6-6 84H76l-6-84-22-6z"/><path d="M100 78v70" stroke="#c8a96e"/>'},
+ model:{n:'3D Model',svg:'<path d="M100 30l66 38v76l-66 38-66-38V68z"/><path d="M34 68l66 38 66-38M100 106v76" stroke="#c8a96e"/>'}};
+const imgs={};let kind='mask';
+function drawSlot(){const k=KIND[kind],im=imgs[kind];$('#ph').innerHTML=k.svg;$('#slotTag').textContent='Slot · '+k.n;
+ $('#frame').classList.toggle('has',!!im);if(im)$('#fImg').src=im.url;
+ $('#fStat').innerHTML=im?`<b>Loaded</b> · ${esc(im.name)}${im.size?' · '+im.size:''}`:`Empty slot · upload a ${k.n.toLowerCase()} image (stays in your browser)`;
+ $$('.pill').forEach(p=>p.classList.toggle('on',p.dataset.k===kind))}
+$$('.pill').forEach(p=>p.onclick=()=>{kind=p.dataset.k;drawSlot()});
+$('#file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!f.type.startsWith('image/'))return toast('Choose an image file');
+ imgs[kind]={url:URL.createObjectURL(f),name:f.name,size:(f.size/1024).toFixed(0)+' KB'};drawSlot();toast(KIND[kind].n+' image loaded')};
+$('#upLbl').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#file').click()}};
+
+/* scenes */
+const CAM=['Slow push-in, 35mm, eye level','Wide establishing shot, slow lateral track','Handheld close-up, shallow depth of field','Low angle, slow tilt up','Over-the-shoulder, gentle drift','Overhead top-down, slow rotation','Medium shot, steady dolly back','Macro detail shot, subtle rack focus'];
+const LIGHT=['Soft low-key lighting, deep shadows','Golden-hour side light, long shadows','Cool moonlit rim light, faint haze','Warm practical lamps, high contrast','Overcast diffused light, muted tones'];
+const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+let scenes=[];
+function chunk(text,n){const w=text.trim().split(/\s+/).filter(Boolean);if(!w.length)return[];const T=w.length,ends=[];w.forEach((x,i)=>{if(/[.!?…]["')\]]*$/.test(x))ends.push(i+1)});
+ const b=[0];for(let i=1;i<n;i++){const t=Math.round(i*T/n),win=Math.max(1,Math.round(T/n*.35));let best=t,d=win+1;for(const e of ends){const k=Math.abs(e-t);if(k<=win&&k<d){d=k;best=e}}b.push(Math.max(b[b.length-1],Math.min(best,T)))}
+ b.push(T);return Array.from({length:n},(_,i)=>w.slice(b[i],b[i+1]).join(' '))}
+const apiUrl=()=>store.get('lucid.endpoint')||'';
+function promptOf(s){const g=$('#gl').value.trim();return `SCENE ${s.n} · ${s.tc} · 10 seconds\nAction: ${s.action}\nCamera: ${s.cam}\nLighting: ${s.light}\nContinuity: ${g||'same character, outfit, and palette as the previous shot'}; cinematic, 24fps.`}
+function render(){
+ $('#out').innerHTML=scenes.map((s,i)=>`<article class="sc" style="animation-delay:${Math.min(i,12)*35}ms"><div class="sc-h"><strong>Scene ${String(s.n).padStart(2,'0')}</strong><span class="tc">${s.tc}</span></div>
+ <div class="kv"><span>Camera</span><span>${esc(s.cam)}</span><span>Lighting</span><span>${esc(s.light)}</span><span>Action</span><span>${esc(s.action)}</span></div>
+ <div class="slot"><span>API slot · clip ${s.n}</span><span>${apiUrl()?'Endpoint saved':'Not connected'}</span></div>
+ <div class="sc-b"><button class="btn sm" data-c="${i}">Copy</button><button class="btn sm off" data-g="${i}">Generate clip (API ready)</button></div></article>`).join('');
+ const n=scenes.length;$('#chain').classList.toggle('on',!!n);$('#toEd').hidden=!n;
+ $('#cN').textContent=n+' clips';$('#cT').textContent=mmss(n*10);$('#cA').textContent=apiUrl()?'Endpoint saved':'Not connected';
+ const done=scenes.filter(s=>!s.empty).length;$('#seg').innerHTML=scenes.map(s=>`<i class="${s.empty?'':'f'}"></i>`).join('');}
+$('#split').onclick=()=>{const txt=$('#script').value;if(!txt.trim())return toast('Paste a script first');
+ const n=+$('#len').value,beats=chunk(txt,n);
+ scenes=beats.map((b,i)=>({n:i+1,tc:mmss(i*10)+'–'+mmss(i*10+10),cam:CAM[i%CAM.length],light:LIGHT[(i*3)%LIGHT.length],action:b||'Hold the previous moment; let the atmosphere breathe.',empty:!b}));
+ render();const real=scenes.filter(s=>!s.empty).length;toast(real<n?`Short script: ${real} of ${n} scenes have text`:n+' scenes ready');$('#chain').scrollIntoView({behavior:'smooth',block:'start'});fillClips()};
+$('#out').onclick=e=>{const c=e.target.closest('[data-c]'),g=e.target.closest('[data-g]');
+ if(c)copy(promptOf(scenes[+c.dataset.c]));
+ if(g)toast(apiUrl()?'Endpoint saved. Add the fetch call to your proxy in index.html.':'No endpoint yet. Add one in the Video API tab.')};
+$('#copyAll').onclick=()=>copy(scenes.map(promptOf).join('\n\n'));
+$('#toEd').onclick=()=>{showTab('editor');$('#archive').scrollIntoView({behavior:'smooth'})};
+
+/* editor */
+const vid=$('#vid'),stage=$('#stage');let queue=[];
+function fillClips(){$('#eClip').innerHTML='<option value="0">Manual clip</option>'+scenes.map(s=>`<option value="${s.n}">Clip ${s.n} · ${s.tc}</option>`).join('')}
+function applyEd(){const a=+$('#ts').value,b=+$('#te').value,sp=+$('#sp').value;$('#tsV').textContent=a.toFixed(1);$('#teV').textContent=b.toFixed(1);
+ vid.playbackRate=sp;vid.className=$('#gr').value;$('#ov').textContent=$('#tx').value;$('#ov').style.filter='none'}
+['ts','te','sp','gr','tx'].forEach(id=>$('#'+id).addEventListener('input',()=>{if(+$('#ts').value>=+$('#te').value-.4){if(id==='ts')$('#ts').value=+$('#te').value-.5;else $('#te').value=+$('#ts').value+.5}applyEd();if(vid.src&&['ts','te'].includes(id))vid.currentTime=+$('#ts').value}));
+vid.addEventListener('timeupdate',()=>{if(vid.currentTime>=+$('#te').value||vid.currentTime<+$('#ts').value-.3){vid.currentTime=+$('#ts').value}});
+$('#vf').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;vid.src=URL.createObjectURL(f);stage.classList.add('has');$('#vName').textContent=f.name+' · '+(f.size/1048576).toFixed(1)+' MB';applyEd()};
+function drawQ(){$('#queue').innerHTML=queue.map((q,i)=>`<div class="q"><span>${q.clip?'Clip '+q.clip:'Manual'} · ${q.start}–${q.end}s · ${q.speed}x${q.grade?' · '+q.grade.slice(2):''}${q.text?' · “'+esc(q.text)+'”':''}</span><button class="btn sm" data-qd="${i}">Remove</button></div>`).join('');
+ const tot=queue.reduce((a,q)=>a+(q.end-q.start)/q.speed,0);$('#qT').textContent=queue.length?`${queue.length} in queue · ${tot.toFixed(1)}s final runtime`:'Queue is empty'}
+$('#addQ').onclick=()=>{queue.push({clip:+$('#eClip').value,start:+(+$('#ts').value).toFixed(1),end:+(+$('#te').value).toFixed(1),speed:+$('#sp').value,grade:$('#gr').value,text:$('#tx').value.trim(),file:$('#vName').textContent});drawQ();toast('Added to queue')};
+$('#queue').onclick=e=>{const d=e.target.closest('[data-qd]');if(d){queue.splice(+d.dataset.qd,1);drawQ()}};
+$('#copyQ').onclick=()=>queue.length?copy(JSON.stringify(queue,null,2)):toast('Queue is empty');
+drawQ();
+
+/* prompts */
+$('#build').onclick=()=>{const i=$('#idea').value.trim();if(!i)return toast('Describe your idea first');const l=$('#look').value.trim();
+ const p=`Image-to-video, 10 seconds, 24fps, cinematic.\nSubject & action: ${i}\nFixed look: ${l||'keep the subject, outfit, and palette identical to the reference image'}\nCamera: slow, controlled movement; stable framing; shallow depth of field.\nLighting: low-key with soft highlights, deep blacks, restrained gold accents.\nMotion: natural, minimal; no sudden cuts, no morphing, no extra characters.\nAvoid: text overlays, watermarks, distorted faces or hands, flicker.`;
+ $('#pOut').innerHTML=`<article class="sc" style="grid-column:1/-1"><div class="sc-h"><strong>Image-to-video prompt</strong></div><div class="pre">${esc(p)}</div><div class="sc-b"><button class="btn sm" id="pCopy">Copy</button></div></article>`;$('#pCopy').onclick=()=>copy(p)};
+
+/* notes */
+let notes=[];try{notes=JSON.parse(store.get('lucid.notes')||'[]')}catch(e){}
+function drawNotes(){$('#notes').innerHTML=notes.length?notes.map((n,i)=>`<article class="sc"><div class="pre">${esc(n)}</div><div class="sc-b"><button class="btn sm" data-nc="${i}">Copy</button><button class="btn sm" data-nd="${i}">Delete</button></div></article>`).join(''):'<p class="sub">No notes yet. Write one above and save it.</p>'}
+$('#saveNote').onclick=()=>{const v=$('#noteIn').value.trim();if(!v)return toast('Write a note first');notes.unshift(v);store.set('lucid.notes',JSON.stringify(notes));$('#noteIn').value='';drawNotes();toast('Note saved')};
+$('#notes').onclick=e=>{const c=e.target.closest('[data-nc]'),d=e.target.closest('[data-nd]');if(c)copy(notes[+c.dataset.nc]);if(d){notes.splice(+d.dataset.nd,1);store.set('lucid.notes',JSON.stringify(notes));drawNotes();toast('Note deleted')}};
+drawNotes();
+
+/* api settings: endpoint only, never keys */
+$('#endpoint').value=apiUrl();$('#prov').value=store.get('lucid.prov')||'Kling';
+$('#saveApi').onclick=()=>{const u=$('#endpoint').value.trim();if(u&&!/^https:\/\//i.test(u))return toast('Endpoint must start with https://');store.set('lucid.endpoint',u);store.set('lucid.prov',$('#prov').value);toast('Settings saved');if(scenes.length)render()};
+
+/* featured */
+$('#fgrid').innerHTML=FEATURED.map((f,i)=>`<label class="fi" tabindex="0"><div class="im" id="fi${i}"><span>Add image</span></div><b>${f.c}</b><small>${f.s}</small><input type="file" accept="image/*" hidden data-f="${i}"></label>`).join('');
+$$('[data-f]').forEach(inp=>inp.onchange=e=>{const f=e.target.files[0];if(!f||!f.type.startsWith('image/'))return;$('#fi'+inp.dataset.f).innerHTML=`<img alt="${esc(FEATURED[inp.dataset.f].c)}" src="${URL.createObjectURL(f)}">`;toast('Image added')});
+$$('.fi').forEach(l=>l.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();l.querySelector('input').click()}});
+
+setMod(0);drawSlot();showTab('scenes');
+
+/* automatic images: any picture uploaded next to index.html */
+const EXT=/\.(jpe?g|png|webp|gif|avif|svg)$/i;
+const SLOTS={mask:/mask/i,figure:/figure|toy/i,model:/model|render|3d/i};
+async function listImages(){
+ const h=location.hostname;if(!h.endsWith('.github.io'))return null;
+ const owner=h.split('.')[0],first=location.pathname.split('/')[1];
+ const repo=first&&!/\.html$/i.test(first)?first:h;
+ const key='lucid.files.'+repo;
+ try{const r=await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/`,{cache:'no-cache'});
+  if(!r.ok)throw 0;
+  const names=(await r.json()).filter(f=>f.type==='file'&&EXT.test(f.name)).map(f=>f.name);
+  store.set(key,JSON.stringify(names));return names;
+ }catch(e){try{return JSON.parse(store.get(key))}catch(x){return null}}
+}
+const loads=u=>new Promise(res=>{const i=new Image();i.onload=()=>res(true);i.onerror=()=>res(false);i.src=u});
+async function probe(base){for(const x of ['jpg','jpeg','png','webp']){const n=base+'.'+x;if(await loads(n))return n}return null}
+async function autoImages(){
+ let names=await listImages();
+ if(!names){const bases=['mask','figure','model','featured-1','featured-2','featured-3','featured-4'];
+  names=(await Promise.all(bases.map(probe))).filter(Boolean)}
+ names.sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+ const ok=await Promise.all(names.map(n=>loads(encodeURIComponent(n))));
+ names=names.filter((n,i)=>ok[i]);
+ const used=new Set(),set=(k,n)=>{used.add(n);if(!imgs[k])imgs[k]={url:encodeURIComponent(n),name:n,size:''}};
+ Object.entries(SLOTS).forEach(([k,re])=>{const n=names.find(n=>!used.has(n)&&!/^featured/i.test(n)&&re.test(n));if(n)set(k,n)});
+ const rest=names.filter(n=>!used.has(n));
+ if(!imgs.mask&&rest.length)imgs.mask={url:encodeURIComponent(rest[0]),name:rest[0],size:''};
+ drawSlot();
+ const cards=[];
+ const put=(i,n)=>{cards[i]=n};
+ rest.forEach(n=>{const m=n.match(/^featured-?(\d+)\./i);if(m&&m[1]>0&&m[1]<=FEATURED.length)put(m[1]-1,n)});
+ const queueImg=rest.filter(n=>!cards.includes(n));
+ if(!queueImg.length&&!cards.length&&imgs.mask)queueImg.push(imgs.mask.name);
+ FEATURED.forEach((f,i)=>{if(!cards[i])cards[i]=queueImg.shift();if(cards[i])show($('#fi'+i),cards[i],f.c)});
+ queueImg.forEach(n=>{const t=n.replace(EXT,'').replace(/[-_]+/g,' '),d=document.createElement('div');
+  d.className='fi';d.innerHTML=`<div class="im"></div><b>${esc(t)}</b>`;$('#fgrid').appendChild(d);show(d.firstChild,n,t)});
+}
+function show(el,n,alt){if(!el.querySelector('img'))el.innerHTML=`<img loading="lazy" alt="${esc(alt)}" src="${encodeURIComponent(n)}">`}
+autoImages();
+</script>
+</body>
+</html>
